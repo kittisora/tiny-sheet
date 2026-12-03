@@ -1,4 +1,40 @@
-h='$Y%g*+BkP5|9@;U(U}_#"_q_R(6BEbkxwd#nNkfjZia@oG0bUbqe&"dUa0ISI)aCX72;J-EsQ~S3T,^/^a~N]mw(A5"N{IXYi9!yP;QD0jb6ynsM29tYAe%SEJenLVR>-yNQ|>[<&195.3l_/-2!A+vC-3z%Z0z"T)ya{Gd}0TvY!Q~sN}NIi~4OVOYgjPc}hZ@38D1.w0pses"1!_yT:y4#O&c:d_poVU xsUr;=QyQ9|YFhk3B-#V:IoiH @Z3j3B)6L!Z_VyfugzTiO@b#W1*9{&4Kh9-Yd.D^kVu]^1:ZI8O &hm/8Z<omb,rXKiBiHE%t6~8V.P+j}l(ffyevm&S:S)iQ5?s+2Y0q!P QY(2+<fru)hG"qXQLSOM&es=@C^Kva6/^ER+EO%|D8u]g-{0E2}3HB<yJ"vf+xG]OyrAKtW[9sbMWfu>|~$`crh(+4M}^SGXDcupBTtza$z-Fe.1{&USoIiGLU;()|e})Q56r/g*W5+.![]k])F6^^pFK,]9vMq72.MlW]iCuu:x-M!E%eV9oo{z08*:xJT^/W6HveLhTRf/: :A_Ak4 #4(|C%XAaj}sX{VH3rTldK?vZT+CjSu{>_+]o?2[}QwO#FnUD}ee|xzgZ^0gCCou,aPDF##TDg}IkGsSP jeZZfRIoV&,;{K[VGE.!|~[}G}auqKip{65WxH$:*?pWb$:SIL7B+)LH&?xDY!T#lnoV$G]&rxlI1@Si>Kp!I QCndif)g>$qr4{ZFqKQQQTCAm_$$F3/Y&i~Zx,^mW{s^NT-#R~& czEu<l1":.>UcM=_a"+!P"$irS<.|nT>E?u{"tef0X>:e*$g<A4D+d-Oev,0>_X3hn9LpW00jdI]3qne~PMa$ R2z<$g6o)`fAW|/3LFJ!h+_0Y!}oid|ux5!fO8Y^X%OTwJ[S}1x(1GAh2$2+NB1Jg+F^%i48*F2uC &7 ,HX/(mn;DOp8hv*-(R8FFL3ln*lg:tlPq>;S29&!_kx$V$-_F"f7r5lE8j!K%v]*yq-vt$;@PW(Bo]uveEzl&;MQ&v9iSV"ASuoJiMCV/T+S6nl.T5!:]OsCaRA3u qo87[xv2Bc:OF4y!k9WXUeR~sR};0rQ>80CQ-DIX!e#Xy;/D(/hX7dgANM,yTEh/^H7rQ<xX]A(e!Q(xE3:bQ!*4o/4e[%+"1]]mLlY,Hvl-w9*Yk84"^bCM5PXI4^=}7mHIH#7USr=g1b@>!p%_b'
-q=0n
-for(k of Buffer(h))q=q*93n+BigInt(k-32-(k>39)-(k>92))
-eval(require('zlib').brotliDecompressSync(Buffer(q.toString(16),'hex'))+'')
+f=require('fs')
+X=e=>{throw[e]}
+Q=['#CIRC!']
+K=x=>(y=+(x.replace?.('%','e-2')??x))==y
+N=x=>K(x)?y:X('#VALUE!')
+T=x=>x==null?'':x.pop?X(x):x.big?x:x.toFixed?+x.toPrecision(15)+'':x?'TRUE':'FALSE'
+O=(a,b)=>(a=a?.toLowerCase?.()??a??0,b=b.toLowerCase?.()??b,!b.big-!a.big||(a>b)-(a<b))
+D=(x,y)=>y?x/y:X('#DIV/0!')
+H=(x,o,y)=>o=='&'?T(x)+T(y):o>';'&o<'?'?o.includes('<=>'[O(x,y)+1]):(x=N(x),y=N(y),o=='^'?(x||y)&&isFinite(z=x**y)?z:X('#NUM!'):o<'*'|o>'.'?D(x,y):eval(x+o+' '+y))
+W=a=>a.map(x=>x.map?x:N(x)).flat(2).filter(y=>y?.pop?X(y):y?.toFixed)
+SUM=a=>eval(W(a).join('+'))
+AVERAGE=a=>D(SUM(a),W(a).length)
+MIN=a=>Math.min(...W(a))
+MAX=a=>Math.max(...W(a))
+COUNT=a=>a.flatMap(x=>x.map?x.flat().filter(y=>y?.toFixed):K(x)||[]).length
+CONCAT=a=>a.flat(2).map(T).join('')
+LEN=([x])=>T(x).length
+LEFT=([x,n=1])=>T(x).slice(0,n)
+RIGHT=([x,n=1])=>T(x).slice(-n)
+DATE=([y,m,d])=>y<1900?X('#NUM!'):Date.UTC(y,m-1,d)/864e5+25569
+;[YEAR,MONTH,DAY]=[0,1,2].map(k=>s=>+new Date((s-25569)*864e5).toJSON().split(/\D/)[k])
+Y=(v,l,m)=>(k=m?l.findLastIndex(x=>O(x,v)<1):l.findIndex(x=>!O(x,v)))<0?X('#N/A'):k
+VLOOKUP=([v,t,c,a=1])=>t[Y(v,t.map(r=>r[0]),a)][c-1]??X('#REF!')
+INDEX=([t,r,c=1])=>r<1?X('#VALUE!'):(t[r-1]||X('#REF!'))[c-1]
+MATCH=([v,t,m=1])=>Y(v,t.flat(),m)+1
+G=r=>r in M?M[r]==Q?F[r]=Q:M[r]:F[r]&&E(r)
+R=r=>(x=G(r))?.pop?X(x):x
+E=r=>{M[r]=Q;t=F[r].match(/"[^"]*"|[\w.:]+|[<>=]+|./g);i=0
+try{v=eval(P(0))}catch(e){v=e.pop?e:['#NAME?']}return M[r]=F[r]==Q?Q:v??0}
+P=(l,a=l>4?U():P(l+1))=>['<=>=<>','&','+-','*/','^','%'][l].includes(o=t[i])?P(l,`H(${a},"${o}",${i++,l>4?100:P(l+1)})`):a
+U=(c=t[i++],A=[])=>{if(c=='-')return`H(0,"-",${U()})`
+if(c=='(')return c=P(0),i++,c
+if(c<':')return c
+if(t[i]=='('){for(;t[i++]!=')';)A.push(P(0));return c=='IF'?`((x=${A[0]})!='FALSE'&&x?${A[1]}:${A[2]})`:c+`([${A}])`}
+if(c[1]>'9')return c>'G';[a,j,,b,e]=c.match(/\d+|\D/g)
+if(!b)return`R("${c}")`
+for(B='[';+j<=e;j++)B+=`[${[...'ABCDEFGHIJKLMNOP'].filter(k=>k>=a&k<=b).map(k=>`G("${k+j}")`)}],`;return B+']'}
+for(d of f.readdirSync('/input')){M={};F={};g='';(f.readFileSync(`/input/${d}/workbook.txt`)+'').replace(/(.+)\t(.+)/g,(_,r,s)=>s[0]=='='?F[r]=s.replace(/^=|\$/g,''):M[r]=s[0]=="'"?s.slice(1):s=='TRUE'||s!='FALSE'&&(+s||s))
+for(r in F)g+=`${r}\t${(v=G(r)).big?`"${v}"`:(v+'').toUpperCase()}\n`
+f.mkdirSync(p='/output/'+d);f.writeFileSync(p+'/values.txt',g)}
